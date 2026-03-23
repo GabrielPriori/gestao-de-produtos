@@ -10,6 +10,8 @@ class ProductDetail extends Model
     use HasFactory;
 
     protected $table = 'product_detail';
+    protected $hidden = ['id'];
+    public $timestamps = true;
     
     protected $fillable = [
         'id_product_parent',
@@ -21,7 +23,8 @@ class ProductDetail extends Model
         'width',
         'weight',
         'profundity',
-        'wheight'
+        'wheight',
+        'created_at',
     ];
 
     public function products()

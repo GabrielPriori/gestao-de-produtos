@@ -15,4 +15,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/products', [ProductController::class, 'index'])->name('products.index');   
     Route::get('/products/sku/{sku}', [ProductController::class, 'showBySku'])->name('products.showBySku');
     Route::get('/products/parent/{id_parent}', [ProductController::class, 'showByParentId'])->name('products.showByParentId');
+    Route::post('/products', [ProductController::class, 'store'])->name('products.store');
 });

@@ -11,6 +11,7 @@ class Product extends Model
     use HasFactory;
 
     protected $table = 'product';
+    public $timestamps = true;
 
     protected $fillable = [
         'id',
@@ -20,7 +21,7 @@ class Product extends Model
         'stock',
         'price',
         'id_primary_variation',
-        'id_secundary_variation',
+        'id_secundary_variation'
     ];
 
     protected $hidden = [

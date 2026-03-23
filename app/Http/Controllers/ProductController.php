@@ -25,7 +25,6 @@ class ProductController extends Controller
         }
     }
 
-    //buscar produto pela coluna sku
     public function showBySku($sku)
     {
         try {
@@ -39,7 +38,6 @@ class ProductController extends Controller
         }
     }
 
-    //buscar produto por id_parent
     public function showByParentId($id_parent){
         try {
             $products = $this->productService->getProductsByParentId($id_parent);
@@ -49,6 +47,32 @@ class ProductController extends Controller
             return response()->json(['success' => true, 'data' => $products], 200);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function store(Request $request)
+    {
+        try {
+            $request->validate([
+                'product_detail.id_product_parent' => 'required|integer',
+                'product_detail.title' => 'required|string|max:255',
+                'skus' => 'required|array|min:1',
+                'skus.*.sku' => 'required|integer',
+                'skus.*.status' => 'required|string',
+            ]);
+
+            $result = $this->productService->createProduct($request->all());
+
+            return response()->json([
+                'success' => true,
+                'data' => $result
+            ], 201);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
         }
     }
 }
